@@ -6,12 +6,12 @@
     <link
       rel="icon"
       type="image/png"
-      href="/images/Khayaal_logo_trimmed.png"
+      href="/images/khayaal-logo-transparent.png"
     />
 
     <link
       rel="apple-touch-icon"
-      href="/images/Khayaal_logo_trimmed.png"
+      href="/images/khayaal-logo-transparent.png"
     />
 
     <meta
@@ -42,7 +42,7 @@
     />
     <meta
       property="og:image"
-      content="/images/Khayaal_logo.png"
+      content="/images/khayaal-logo-transparent.png"
     />
 
     <!-- Twitter card -->
@@ -57,14 +57,25 @@
     />
     <meta
       name="twitter:image"
-      content="/images/Khayaal_logo.png"
+      content="/images/khayaal-logo-transparent.png"
+    />
+
+    <!-- LCP image of the home page. It is rendered by React, so without this
+         hint the browser only discovers it after the JS bundle has run. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/BG1.jpeg"
+      fetchpriority="high"
     />
 
     <!-- Critical asset: logo -->
     <link
       rel="preload"
       as="image"
-      href="/images/Khayaal_logo_trimmed.png"
+      type="image/webp"
+      imagesrcset="/images/khayaal-logo-transparent-480.webp 480w, /images/khayaal-logo-transparent-913.webp 913w"
+      imagesizes="100px"
       fetchpriority="high"
     />
 
@@ -84,11 +95,11 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
     />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
@@ -96,7 +107,7 @@
 
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap"
         rel="stylesheet"
       />
     </noscript>

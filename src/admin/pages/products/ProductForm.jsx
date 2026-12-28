@@ -8,12 +8,13 @@ import { useCollections } from '@/context/CollectionsContext';
 import { fetchOccasions } from '@/services/occasionsApi';
 import { Field, inputClass, Toggle, ToggleList } from '@/admin/components/AdminField';
 import ImageUploader from '@/admin/components/ImageUploader';
+import CategoryMultiSelect from '@/admin/components/CategoryMultiSelect';
 import { api } from '@/utils/apiClient';
 import { ALL_OCCASIONS_OPTION, ALL_OCCASIONS_SLUG, normalizeAllOccasions } from '@/utils/occasions';
 import { useToast } from '@/admin/context/ToastContext';
 
 const emptyForm = {
-  name: '', sku: '', brand: 'Khayaal Jewels', categoryId: '', collectionId: '', occasion: '',
+  name: '', sku: '', brand: 'Khayaal Jewels', categoryIds: [], collectionId: '', occasion: '',
   price: '', oldPrice: '', costPrice: '', stockQty: '',
   description: '', shortDescription: '', careInstructions: '', tags: '',
   weight: '', dimensions: '', packageIncludes: '', warranty: '6 Months Against Manufacturing Defects', countryOfOrigin: 'India',
@@ -25,7 +26,7 @@ export default function ProductForm() {
   const { id } = useParams();
   const isEdit = Boolean(id);
   const navigate = useNavigate();
-  const { visibleCategories } = useCategories();
+  const { visibleCategories, loading: categoriesLoading } = useCategories();
   const { visibleCollections } = useCollections();
   const toast = useToast();
   const [occasions, setOccasions] = useState([]);
@@ -87,10 +88,16 @@ export default function ProductForm() {
           // The API may return null for optional text columns. Keep this a
           // controlled string input so an administrator can also clear an
           // existing description and save the empty value.
+          // Products created outside this form (imports/API) may have no SKU or
+          // brand; keep these controlled strings so .trim() on save never throws.
+          sku: product.sku ?? '',
+          brand: product.brand ?? emptyForm.brand,
           description: product.description ?? '',
           shortDescription: product.shortDescription ?? '',
           careInstructions: product.careInstructions ?? '',
-          categoryId: product.category?.id ?? '',
+          // Every category the product belongs to, primary first. Falls back to
+          // the single legacy category for responses from an older backend.
+          categoryIds: (product.categories ?? (product.category ? [product.category] : [])).map((c) => c.id),
           collectionId: product.collection?.id ?? '',
           tags: (product.tags ?? []).join(', '),
           weight: product.specs?.weight ?? '',
@@ -141,7 +148,11 @@ export default function ProductForm() {
       name: form.name.trim(),
       sku: form.sku.trim() || `KJ-${Date.now().toString().slice(-6)}`,
       brand: form.brand.trim(),
-      categoryId: form.categoryId || null,
+      // categoryIds is the complete, ordered set (first = primary). categoryId is
+      // sent too so a backend that predates multi-category still saves the
+      // primary category instead of ignoring the field.
+      categoryIds: form.categoryIds,
+      categoryId: form.categoryIds[0] ?? null,
       collectionId: form.collectionId || null,
       occasion: form.occasion,
       price: Number(form.price) || 0,
@@ -180,7 +191,7 @@ export default function ProductForm() {
       if (isEdit) {
         await updateProduct(id, payload);
       } else {
-        const categoryFolder = visibleCategories.find((category) => category.id === form.categoryId)?.slug;
+        const categoryFolder = visibleCategories.find((category) => category.id === form.categoryIds[0])?.slug;
         await createProduct(payload, images.map((image) => image.file).filter(Boolean), categoryFolder);
         clearProductListCache();
         toast.success('Product created.');
@@ -226,12 +237,14 @@ export default function ProductForm() {
               <Field label="Brand">
                 <input className={inputClass} value={form.brand} onChange={(e) => set('brand', e.target.value)} />
               </Field>
-              <Field label="Category (Optional)">
-                <select className={inputClass} value={form.categoryId} onChange={(e) => set('categoryId', e.target.value)}>
-                  <option value="">Select category</option>
-                  {visibleCategories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-              </Field>
+              <div className="sm:col-span-2">
+                <CategoryMultiSelect
+                  categories={visibleCategories}
+                  value={form.categoryIds}
+                  onChange={(ids) => set('categoryIds', ids)}
+                  loading={categoriesLoading}
+                />
+              </div>
               <Field label="Collection">
                 <select className={inputClass} value={form.collectionId} onChange={(e) => set('collectionId', e.target.value)}>
                   <option value="">None</option>
@@ -313,7 +326,7 @@ export default function ProductForm() {
             ) : (
               <ImageUploader
                 productId={productId}
-                folder={visibleCategories.find((c) => c.id === form.categoryId)?.slug}
+                folder={visibleCategories.find((c) => c.id === form.categoryIds[0])?.slug}
                 images={images}
                 onImagesChange={(next) => { setImages(next); if (next.length) setImageError(''); }}
                 onUploadingChange={setImagesUploading}

@@ -102,8 +102,6 @@ Managed by `src/context/SettingsContext.jsx`. A **single object**, not an array 
 | `khayaal_recently_viewed` | `useRecentlyViewed` hook | Array of product ID strings, max 12 |
 | `khayaal_addresses_<firebaseUID>` | `useAddressBook` hook | `{ id, label, name, phone, address, city, state, pincode, landmark, isDefault }[]`, one key per signed-in customer |
 
-`CompareContext`'s state is **not** persisted — it lives only in memory and resets on refresh.
-
 ## "Relationships" in the Current Schema
 
 Because this isn't a real relational or document database, every "relationship" is a plain string match evaluated at read time, not an enforced foreign key:

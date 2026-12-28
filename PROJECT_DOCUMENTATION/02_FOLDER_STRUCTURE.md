@@ -90,7 +90,7 @@ Storefront-only presentational and interactive components, grouped by the part o
 - **`account/`** — `AddressModal.jsx` (add/edit a saved address), `GoogleSignInPrompt.jsx` (shown wherever a customer needs to be signed in — Profile, Orders).
 - **`animations/`** — `Reveal.jsx` (fade/slide-in on scroll, used everywhere), `StaggerGroup.jsx` (staggered children reveal), `PageLoader.jsx` (the animated "Khayaal" splash on first load), `ScrollProgress.jsx` (top progress bar), `CustomCursor.jsx` (desktop-only custom cursor), `GoldParticles.jsx` (decorative floating particles, used in the Hero).
 - **`buttons/`** — `GoldButton.jsx` (the site's primary CTA button, supports `to`/`href`/`onClick`), `MagneticButton.jsx` (cursor-follow hover effect, currently unused — see `17_CODE_QUALITY.md`).
-- **`cards/`** — `ProductCard.jsx`: the single most reused component in the app. Renders both grid and list layouts, handles wishlist/compare/quick-view/add-to-cart/buy-now, stock badges.
+- **`cards/`** — `ProductCard.jsx`: the single most reused component in the app. Renders both grid and list layouts, handles wishlist/quick-view/add-to-cart/buy-now, stock badges.
 - **`cart/`** — `CartLineItem.jsx`, `EmptyCart.jsx`, `OrderSummary.jsx` (subtotal/discount/shipping/total + coupon form).
 - **`checkout/`** — `CheckoutSteps.jsx` (step indicator), `CustomerInfoForm.jsx` (address form with validation), `OrderReview.jsx` (final review + WhatsApp confirm button).
 - **`layout/`** — `Navbar.jsx` (sticky, transparent-on-hero, mega menu, search overlay trigger, cart/wishlist/account icons), `MobileBottomNav.jsx` (floating glass pill nav), `footer/Footer.jsx`, `navbar/MegaMenu.jsx`, `navbar/MobileMenu.jsx` (fullscreen mobile nav), `navbar/SearchOverlay.jsx` (fullscreen search), `navbar/navLinks.js` (nav link data).
@@ -100,7 +100,7 @@ Storefront-only presentational and interactive components, grouped by the part o
 - **`ui/`** — `BackToTop.jsx`, `WhatsAppButton.jsx` (floating chat button, reads the store's WhatsApp number from Settings), `PlaceholderPage.jsx` (the "coming soon" page used by every unbuilt route).
 
 ### `src/context/`
-See `08_STATE_MANAGEMENT.md` for full detail on each. One file per domain: `CartContext`, `WishlistContext`, `CompareContext`, `ProductsContext`, `CategoriesContext`, `CollectionsContext`, `OrdersContext`, `SettingsContext`, `UIContext`, `CustomerAuthContext`. (`AdminAuthContext` lives under `admin/context/` instead, since it's admin-only.)
+See `08_STATE_MANAGEMENT.md` for full detail on each. One file per domain: `CartContext`, `WishlistContext`, `ProductsContext`, `CategoriesContext`, `CollectionsContext`, `OrdersContext`, `SettingsContext`, `UIContext`, `CustomerAuthContext`. (`AdminAuthContext` lives under `admin/context/` instead, since it's admin-only.)
 
 ### `src/data/`
 Static/seed data — **not** live application state (that's what `context/` is for).

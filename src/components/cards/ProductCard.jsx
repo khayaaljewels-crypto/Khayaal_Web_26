@@ -8,16 +8,13 @@ import {
 } from 'react-icons/hi2';
 import { useWishlist } from '@/context/WishlistContext';
 import { useCart } from '@/context/CartContext';
-import { useCompare } from '@/context/CompareContext';
 import { formatPrice } from '@/utils/format';
 import ImageWithFallback from '@/components/ui/ImageWithFallback';
 
 function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritizeImage = false }) {
   const { isWishlisted, toggleWishlist } = useWishlist();
   const { addItem } = useCart();
-  const { isComparing, toggleCompare } = useCompare();
   const wishlisted = isWishlisted(product.id);
-  const comparing = isComparing(product.id);
   const outOfStock = !product.inStock;
   const [secondaryImageVisible, setSecondaryImageVisible] = useState(false);
 
@@ -96,14 +93,6 @@ function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritiz
                 Quick View
               </button>
             )}
-            <button
-              onClick={() => toggleCompare(product)}
-              className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
-                comparing ? 'border-gold text-gold' : 'border-border text-brown hover:border-gold hover:text-gold'
-              }`}
-            >
-              Compare
-            </button>
           </div>
         </div>
       </motion.div>
@@ -213,7 +202,7 @@ function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritiz
 // Rendered many times per grid (Shop, Home rails, Wishlist) — memo avoids
 // re-rendering every card when an unrelated sibling's props change on the
 // parent list. Doesn't prevent re-renders from this component's own
-// useWishlist/useCart/useCompare context subscriptions (those update
+// useWishlist/useCart context subscriptions (those update
 // whenever ANY item changes, not just this card's) — that would need a
 // bigger context restructuring, out of scope here.
 export default memo(ProductCard);

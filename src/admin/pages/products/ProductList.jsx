@@ -164,7 +164,7 @@ export default function ProductList() {
                   </div>
                 </td>
                 <td className="p-4 text-text/60">{p.sku}</td>
-                <td className="p-4 text-text/60 capitalize">{p.category?.name ?? '—'}</td>
+                <td className="p-4 text-text/60 capitalize">{p.categories?.length ? p.categories.map((c) => c.name).join(', ') : (p.category?.name ?? '—')}</td>
                 <td className="p-4 font-medium text-brown">{formatPrice(p.price)}</td>
                 <td className="p-4">
                   <span className={p.inStock ? (p.lowStock ? 'text-amber-600' : 'text-green-700') : 'text-red-500'}>

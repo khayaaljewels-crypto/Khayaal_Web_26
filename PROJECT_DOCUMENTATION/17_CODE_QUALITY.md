@@ -19,8 +19,7 @@ This audit was produced by grepping actual import/usage across the codebase, not
 | Context | File | Issue |
 |---|---|---|
 | `UIContext` | `src/context/UIContext.jsx` | Provided in `App.jsx` (`<UIProvider>`) but **`useUI()` is never called anywhere** — nothing reads `isMenuOpen`/`isSearchOpen`/`isCartOpen`/`isLoading` from it. Every component that needs similar open/close state (`Navbar`'s mobile menu, search overlay, etc.) manages its own local `useState` instead. This context is currently pure dead weight — either start routing that state through it for real cross-component coordination, or remove the provider. |
-| `CompareContext` | `src/context/CompareContext.jsx` | **Written to** (toggle icons in `ProductCard` and `PurchasePanel` both call `toggleCompare`), but **nothing reads the resulting list** — there's no "Compare Products" page/drawer that displays the up-to-4 selected items. The affordance is visible and functional (you can click the icon, it highlights) but leads nowhere. This is a genuine half-built feature, not dead code to delete — see `18_TODO.md`. |
-| `WishlistContext` | `src/context/WishlistContext.jsx` | Fully functional and actively used (heart icons, badge counts) — but the dedicated `/wishlist` **page** that should list these items is still `PlaceholderPage`. Same pattern as Compare: working state, missing UI to view it. |
+| `WishlistContext` | `src/context/WishlistContext.jsx` | Fully functional and actively used (heart icons, badge counts) — but the dedicated `/wishlist` **page** that should list these items is still `PlaceholderPage`. Working state, missing UI to view it. |
 
 ## Dead CSS
 

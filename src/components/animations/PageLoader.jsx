@@ -25,7 +25,7 @@ export default function PageLoader({ isLoading }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Logo className="h-20 w-auto sm:h-24" />
+            <Logo className="h-20 w-auto sm:h-24" sizes="190px" priority />
           </motion.div>
           <motion.div
             className="mt-8 h-px w-40 overflow-hidden bg-border"

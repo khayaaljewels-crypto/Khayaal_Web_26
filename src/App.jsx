@@ -2,7 +2,6 @@ import { useEffect, lazy, Suspense, useState } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
-import { CompareProvider } from '@/context/CompareContext';
 import { UIProvider } from '@/context/UIContext';
 import { ProductsProvider } from '@/context/ProductsContext';
 import { CategoriesProvider } from '@/context/CategoriesContext';
@@ -30,14 +29,34 @@ import ErrorBoundary from '@/components/ui/ErrorBoundary';
 // every storefront visitor's initial load, since only /admin ever needs it.
 const AdminRoot = lazy(() => import('@/admin/AdminRoot'));
 
+// The branded splash plays once per browser session. Replaying it on every
+// reload / new tab put a fixed ~2.7s curtain in front of an already-loaded page.
+const SPLASH_SEEN_KEY = 'khayaal_splash_seen';
+
+function hasSeenSplash() {
+  try {
+    return sessionStorage.getItem(SPLASH_SEEN_KEY) === '1';
+  } catch {
+    return false; // storage blocked (private mode etc.) — just show it
+  }
+}
+
 function StorefrontShell() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !hasSeenSplash());
   useLenis();
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1900);
+    if (!isLoading) return undefined;
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      try {
+        sessionStorage.setItem(SPLASH_SEEN_KEY, '1');
+      } catch {
+        /* storage unavailable — splash simply plays again next load */
+      }
+    }, 1900);
     return () => clearTimeout(timer);
-  }, []);
+  }, [isLoading]);
 
   return (
     <>
@@ -75,9 +94,7 @@ function Root() {
         <UIProvider>
           <CartProvider>
             <WishlistProvider>
-              <CompareProvider>
-                <StorefrontShell />
-              </CompareProvider>
+              <StorefrontShell />
             </WishlistProvider>
           </CartProvider>
         </UIProvider>

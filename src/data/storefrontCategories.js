@@ -1,5 +1,8 @@
-// Temporary storefront taxonomy. Keeping this in one data module makes the
-// eventual swap to the Admin/API category source a single, contained change.
+// Curated labels and order for the top category navigation, and the fallback
+// shown while categories load or if the API is unreachable. The navigation is
+// otherwise driven by the admin panel — see hooks/useStorefrontCategories.js:
+// categories created there are appended automatically, and entries below that
+// no longer exist (or are hidden) in the admin are not shown.
 export const STOREFRONT_CATEGORIES = [
   { name: 'Necklace Sets', slug: 'necklace-sets' },
   { name: 'Long Sets', slug: 'long-sets' },

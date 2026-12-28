@@ -325,7 +325,7 @@ export default function About() {
             <p className="eyebrow">Looking ahead</p>
 
             <div className="mx-auto mt-5 flex w-fit items-center justify-center sm:mt-6">
-              <Logo className="h-auto w-52 sm:w-60 lg:w-72" />
+              <Logo className="h-auto w-52 sm:w-60 lg:w-72" sizes="(min-width: 1024px) 288px, (min-width: 640px) 240px, 208px" />
             </div>
 
             <h2 className="mt-6 font-heading text-[2.5rem] leading-tight text-brown sm:mt-7 sm:text-[3.25rem] lg:text-[4rem]">

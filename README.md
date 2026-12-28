@@ -19,7 +19,7 @@ and talks to a separate backend repository over HTTP.
 
 Most of this app is self-contained and needs **no backend at all**:
 
-- Product/category/collection catalog, cart, wishlist, compare — all `localStorage`-backed
+- Product/category/collection catalog, cart, wishlist — all `localStorage`-backed
   (see `src/context/`), seeded from `src/data/*.js`.
 - `/admin` dashboard auth — Firebase email/password, independent of the backend repo.
 

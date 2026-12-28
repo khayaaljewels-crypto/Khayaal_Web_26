@@ -4,7 +4,7 @@
 
 This project has **no backend server of its own** and therefore no custom API routes, controllers, or endpoints to document. All "data access" happens in one of two ways:
 
-1. **Local Context state backed by `localStorage`** (products, categories, collections, orders, settings, cart, wishlist, compare, saved addresses) — this is plain in-memory JavaScript object manipulation, not network requests. See `08_STATE_MANAGEMENT.md` for the full list of what's stored where.
+1. **Local Context state backed by `localStorage`** (products, categories, collections, orders, settings, cart, wishlist, saved addresses) — this is plain in-memory JavaScript object manipulation, not network requests. See `08_STATE_MANAGEMENT.md` for the full list of what's stored where.
 2. **Firebase Authentication SDK calls** — the only real network calls the app makes to a backend service, documented below.
 
 If a future phase migrates product/order/category data to Firestore (see `10_FIREBASE.md`, `16_DATABASE_STRUCTURE.md`), *that* will introduce real network calls (Firestore reads/writes/listeners) — this file should be revisited at that point.
@@ -38,7 +38,7 @@ Also not an API in the traditional sense — the app never calls a WhatsApp API.
 
 | "API Surface" | Real Network Calls? | Notes |
 |---|---|---|
-| Products/Categories/Collections/Orders/Settings/Cart/Wishlist/Compare | No | Pure `localStorage`, see `08_STATE_MANAGEMENT.md` |
+| Products/Categories/Collections/Orders/Settings/Cart/Wishlist | No | Pure `localStorage`, see `08_STATE_MANAGEMENT.md` |
 | Admin Auth | Yes (Firebase) | Not yet live — Firebase unconfigured |
 | Customer Auth (Google) | Yes (Firebase) | Not yet live — Firebase unconfigured |
 | WhatsApp ordering | No (deep link only) | `wa.me` URL, no API |

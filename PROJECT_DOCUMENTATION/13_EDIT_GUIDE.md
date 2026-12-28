@@ -56,7 +56,7 @@ The **initial demo catalogue** (54 sample products) is generated in `src/data/pr
 **Where to edit (layout/behavior, not content):**
 - Overall page composition: `src/pages/Product/ProductDetail.jsx`
 - Image gallery + zoom + fullscreen lightbox: `src/components/product/ImageGallery.jsx`, `FullscreenGallery.jsx`
-- Price/stock/wishlist/compare/quantity/pincode panel: `src/components/product/PurchasePanel.jsx`, `PincodeChecker.jsx`
+- Price/stock/wishlist/quantity/pincode panel: `src/components/product/PurchasePanel.jsx`, `PincodeChecker.jsx`
 - Color/size selectors: `src/components/product/VariantSelector.jsx`
 - Description/Specs/Care/Shipping/Returns/Reviews/FAQ tabs: `src/components/product/InfoTabs.jsx` (the FAQ questions themselves are a hardcoded `FAQS` array in this file)
 - Reviews (rating summary, star distribution, write-a-review form): `src/components/product/ReviewsSection.jsx`. Note: reviews shown here are **generated on the fly** from `src/data/reviews.js` (deterministic fake data keyed off the product ID), not stored anywhere — a submitted "write a review" is only kept in that page's local component state and disappears on refresh.

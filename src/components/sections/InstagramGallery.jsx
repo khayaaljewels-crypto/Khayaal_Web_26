@@ -47,6 +47,9 @@ export default function InstagramGallery() {
               src={post.image}
               alt="Khayaal Jewels Instagram Reel"
               loading="lazy"
+              decoding="async"
+              width={420}
+              height={420}
               className="h-full w-full object-cover transition-transform duration-700 ease-luxury group-hover:scale-110"
             />
 

@@ -41,11 +41,10 @@ BrowserRouter
                              └─ UIProvider
                                 └─ CartProvider
                                    └─ WishlistProvider
-                                      └─ CompareProvider
-                                         └─ StorefrontShell (Navbar/Footer/AppRoutes/etc.)
+                                      └─ StorefrontShell (Navbar/Footer/AppRoutes/etc.)
 ```
 
-**Why this shape matters**: `Settings`, `Products`, `Categories`, `Collections`, and `Orders` are available to *both* the storefront and the admin dashboard, because both need to read (and, for admin, write) the same catalogue/order data. `Cart`, `Wishlist`, `Compare`, and `UI` are storefront-only concepts with no admin equivalent, so they're scoped inside the storefront branch only — the admin dashboard never pays the cost of initializing them, and admin code can never accidentally read a customer's cart.
+**Why this shape matters**: `Settings`, `Products`, `Categories`, `Collections`, and `Orders` are available to *both* the storefront and the admin dashboard, because both need to read (and, for admin, write) the same catalogue/order data. `Cart`, `Wishlist`, and `UI` are storefront-only concepts with no admin equivalent, so they're scoped inside the storefront branch only — the admin dashboard never pays the cost of initializing them, and admin code can never accidentally read a customer's cart.
 
 ## Every Global State, Domain by Domain
 
@@ -93,11 +92,6 @@ BrowserRouter
 - **Storage key**: `khayaal_wishlist`. Simple array of full product objects (not just IDs).
 - `isWishlisted(id)`, `toggleWishlist(product)`, `removeItem(id)`, `count`.
 - **Consumed by**: `ProductCard`'s heart icon (used everywhere products are listed), Navbar's wishlist badge count. The dedicated `/wishlist` *page* is a placeholder that doesn't yet render this list (see `18_TODO.md` — a real gap between a fully-working piece of state and its missing UI).
-
-### `CompareContext` (`src/context/CompareContext.jsx`)
-- In-memory only (no `localStorage` persistence — resets on refresh).
-- Caps at `MAX_COMPARE = 4` products.
-- **Consumed by**: `ProductCard`'s compare icon. There is currently no page that *displays* the comparison table — the affordance exists on cards but nothing consumes the resulting list yet (another real gap, see `18_TODO.md`).
 
 ### `UIContext` (`src/context/UIContext.jsx`)
 - Small grab-bag of UI flags: `isMenuOpen`, `isSearchOpen`, `isCartOpen`, `isLoading`. In practice, most components that need similar open/close state (Navbar's mobile menu, search overlay) manage their own local `useState` instead of using this context — so `UIContext` is under-utilized relative to its original intent (see `17_CODE_QUALITY.md`).

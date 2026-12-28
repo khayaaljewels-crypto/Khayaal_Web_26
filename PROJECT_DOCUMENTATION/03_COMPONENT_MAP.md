@@ -41,7 +41,7 @@ Every component is a function component using hooks (no class components anywher
 - `ProductRail` (Cart's "Recommended For You", Product Details' three recommendation rails)
 - `Shop.jsx` (main product grid, both grid and list view via a `view` prop)
 
-Renders: wishlist heart (via `WishlistContext`), compare icon (via `CompareContext`), quick-view trigger (calls an `onQuickView` prop passed down from the page, which opens `QuickViewModal`), add-to-cart/buy-now (via `CartContext`).
+Renders: wishlist heart (via `WishlistContext`), quick-view trigger (calls an `onQuickView` prop passed down from the page, which opens `QuickViewModal`), add-to-cart/buy-now (via `CartContext`).
 
 ## Home Page Section Components
 

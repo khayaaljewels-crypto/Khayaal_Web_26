@@ -1,10 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
-import { STOREFRONT_CATEGORIES } from '@/data/storefrontCategories';
+import { useStorefrontCategories } from '@/hooks/useStorefrontCategories';
 
 export function CategoryNavigationLinks({ onNavigate }) {
   const { pathname } = useLocation();
+  const categories = useStorefrontCategories();
 
-  return STOREFRONT_CATEGORIES.map((category) => {
+  return categories.map((category) => {
     const isActive = pathname === `/collections/${category.slug}`;
     return (
       <div key={category.slug} className="shrink-0">

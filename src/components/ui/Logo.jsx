@@ -1,23 +1,46 @@
-// Single source of truth for the "Khayaal" brand mark — a tightly-cropped
-// export of public/images/Khayaal_logo.png (that source file has a lot of
-// empty canvas around the wordmark, unsuitable for a navbar/footer/favicon
-// at a glance, so this points at the trimmed version instead). The image
-// already bakes in "Khayaal" + "Jewels Manifested", so callers never need
-// separate tagline markup alongside it.
+// Single source of truth for the "Khayaal" brand mark.
+//
+// The artwork is public/images/khayaal-logo-transparent.png — the original
+// logo with its beige background genuinely removed (real alpha channel, see
+// tools/remove_logo_background.py; the untouched source lives in
+// assets/branding/khayaal-logo-original.jpg). It already bakes in "Khayaal",
+// "JEWELS MANIFESTED" and the TM mark, so callers never add separate text.
+//
+// WebP renditions (480w / 913w) are offered through <picture> so a navbar
+// logo downloads ~32 KB instead of the full-size PNG, which stays as the
+// universal fallback. width/height reserve the box (no layout shift) — the
+// callers' h-*/w-auto classes override the displayed size, the attributes
+// only supply the aspect ratio.
 //
 // `invert` renders a pure-white silhouette via a CSS filter (brightness-0
-// + invert), for dark/transparent backgrounds — e.g. the navbar over the
-// hero image — since a raster image can't pick up a `text-white` class the
-// way the old text-based wordmark did.
-export default function Logo({ className = 'h-10 w-auto', invert = false, alt = 'Khayaal Jewels', priority = false }) {
+// + invert), for dark/transparent backgrounds — e.g. the admin sidebar.
+//
+// `sizes` is the CSS width the logo is displayed at; it lets the browser pick
+// the 480w or 913w rendition for the screen's pixel density.
+export const LOGO_SRC = '/images/khayaal-logo-transparent.png';
+export const LOGO_WEBP_SRCSET =
+  '/images/khayaal-logo-transparent-480.webp 480w, /images/khayaal-logo-transparent-913.webp 913w';
+
+export default function Logo({
+  className = 'h-10 w-auto',
+  invert = false,
+  alt = 'Khayaal Jewels',
+  priority = false,
+  sizes = '100px',
+}) {
   return (
-    <img
-      src="/images/Khayaal_logo_trimmed.png"
-      alt={alt}
-      loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : 'auto'}
-      decoding="async"
-      className={`${className} object-contain ${invert ? 'brightness-0 invert' : ''}`}
-    />
+    <picture>
+      <source type="image/webp" srcSet={LOGO_WEBP_SRCSET} sizes={sizes} />
+      <img
+        src={LOGO_SRC}
+        alt={alt}
+        width={913}
+        height={471}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        className={`${className} object-contain ${invert ? 'brightness-0 invert' : ''}`}
+      />
+    </picture>
   );
 }

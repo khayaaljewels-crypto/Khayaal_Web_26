@@ -22,9 +22,8 @@ flowchart TD
     K --> L[Order Success / Thank You page]
     L --> M[Continue Shopping] --> B
 
-    D --> N{Wishlist / Compare}
+    D --> N{Wishlist}
     N --> N1[Wishlist icon toggles WishlistContext]
-    N --> N2[Compare icon toggles CompareContext]
 
     B --> O[Sign in with Google]
     O --> P[/profile: profile, saved addresses, recent orders/]

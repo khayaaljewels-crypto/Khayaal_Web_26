@@ -17,7 +17,6 @@ A consolidated punch list of everything still outstanding, gathered from across 
 
 ## Half-Built Features (State Exists, UI Doesn't)
 
-- [ ] **Compare Products page/drawer** — `CompareContext` tracks up to 4 selected products (toggle icons already work on `ProductCard` and `PurchasePanel`) but there's no page that displays the comparison table.
 - [ ] **`UIContext` is provided but never consumed** — either wire it into real cross-component UI state coordination or remove it.
 
 ## Admin Dashboard — Deliberately Deferred Scope

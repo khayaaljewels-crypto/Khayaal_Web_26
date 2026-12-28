@@ -39,12 +39,16 @@ export default function Shop() {
   const filtersApi = useProductFilters(baseParams, { pageSize: 12 });
   const { patchFilters } = filtersApi;
 
+  // The URL is the source of truth for category / occasion / search. Always
+  // apply it — including "no param" — so leaving /collections/minimal for /shop
+  // clears the category instead of leaving a stale filter active. (Sidebar
+  // changes made on the page do not touch the URL, so they are unaffected.)
   useEffect(() => {
-    const patch = {};
-    if (categoryParam) patch.categories = [categoryParam];
-    if (occasionParam) patch.occasions = [occasionParam];
-    if (searchParam) patch.search = searchParam;
-    if (Object.keys(patch).length) patchFilters(patch);
+    patchFilters({
+      categories: categoryParam ? [categoryParam] : [],
+      occasions: occasionParam ? [occasionParam] : [],
+      search: searchParam ?? '',
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoryParam, occasionParam, searchParam]);
 
