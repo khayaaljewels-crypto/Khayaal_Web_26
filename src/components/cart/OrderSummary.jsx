@@ -102,7 +102,7 @@ export default function OrderSummary({ showCheckoutButton = true }) {
   } = useCart();
 
   return (
-    <div className="rounded-2xl border border-border bg-white p-6">
+    <div className="rounded-2xl border border-border bg-white p-4 xs:p-6">
       <p className="font-heading text-lg text-brown">Order Summary</p>
 
       <p className="mt-4 rounded-lg bg-beige px-3 py-2 text-xs text-brown">

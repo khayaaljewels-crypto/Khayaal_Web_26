@@ -63,7 +63,7 @@ export default function CartLineItem({ item, mode = 'cart', onQtyChange, onRemov
           {mode === 'cart' && onSaveForLater && (
             <button
               onClick={() => onSaveForLater(item.key)}
-              className="flex items-center gap-1.5 text-xs font-medium text-text/50 hover:text-gold sm:ml-auto"
+              className="flex min-h-10 items-center gap-1.5 text-xs font-medium text-text/50 hover:text-gold sm:ml-auto"
             >
               <HiOutlineBookmark /> Save for Later
             </button>

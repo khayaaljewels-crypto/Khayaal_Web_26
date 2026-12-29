@@ -8,40 +8,40 @@ import { SHIPPING_POLICY } from '@/data/shippingPolicy';
 export default function OrderReview({ customer, items, subtotal, discount, shippingFee, grandTotal, coupon, onEdit, onConfirm, submitting }) {
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+      <div className="rounded-2xl border border-border bg-white p-4 xs:p-6 sm:p-8">
         <div className="flex items-center justify-between">
           <p className="font-heading text-lg text-brown">Customer &amp; Delivery Details</p>
           <button onClick={onEdit} className="flex items-center gap-1.5 text-xs font-medium text-gold hover:underline">
             <HiOutlinePencil /> Edit
           </button>
         </div>
-        <div className="mt-4 grid gap-x-6 gap-y-2 text-sm text-text/70 sm:grid-cols-2">
+        <div className="mt-4 grid gap-x-6 gap-y-2 text-sm text-text/70 break-words sm:grid-cols-2 [&>p]:min-w-0">
           <p><span className="text-text/40">Name:</span> {customer.name}</p>
           <p><span className="text-text/40">Phone:</span> {customer.phone}</p>
           {customer.email && <p><span className="text-text/40">Email:</span> {customer.email}</p>}
           <p><span className="text-text/40">WhatsApp:</span> {customer.whatsapp}</p>
         </div>
-        <div className="mt-4 border-t border-border pt-4 text-sm text-text/70">
+        <div className="mt-4 break-words border-t border-border pt-4 text-sm text-text/70">
           <p className="text-text/40">Delivery Address:</p>
           <p className="mt-1">{customer.address}</p>
           {customer.landmark && <p>Near {customer.landmark}</p>}
           <p>{customer.city}, {customer.state} - {customer.pincode}</p>
         </div>
         {customer.notes && (
-          <div className="mt-4 border-t border-border pt-4 text-sm text-text/70">
+          <div className="mt-4 break-words border-t border-border pt-4 text-sm text-text/70">
             <p className="text-text/40">Order Notes:</p>
             <p className="mt-1">{customer.notes}</p>
           </div>
         )}
       </div>
 
-      <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+      <div className="rounded-2xl border border-border bg-white p-4 xs:p-6 sm:p-8">
         <p className="font-heading text-lg text-brown">Order Items ({items.length})</p>
         <div className="mt-4 divide-y divide-border">
           {items.map((item) => (
             <div key={item.key} className="flex items-center gap-4 py-3">
-              <ImageWithFallback src={item.product.images[0]} alt={item.product.name} loading="lazy" width={160} height={160} className="h-14 w-14 rounded-lg object-cover" />
-              <div className="flex-1">
+              <ImageWithFallback src={item.product.images[0]} alt={item.product.name} loading="lazy" width={160} height={160} className="h-14 w-14 shrink-0 rounded-lg object-cover" />
+              <div className="min-w-0 flex-1">
                 <p className="text-sm text-brown">{item.product.name}</p>
                 <p className="text-xs text-text/50">Qty: {item.quantity}</p>
               </div>

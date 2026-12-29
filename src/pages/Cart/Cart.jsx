@@ -33,7 +33,7 @@ export default function Cart() {
         {items.length === 0 && savedItems.length === 0 ? (
           <EmptyCart />
         ) : (
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_360px]">
+          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
             <div>
               {items.length === 0 ? (
                 <div className="rounded-2xl border border-border bg-white p-8 text-center text-sm text-text/60">

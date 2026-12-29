@@ -88,7 +88,7 @@ export default function SavedAddresses() {
               <p className="font-heading text-brown">
                 {a.label} {a.isDefault && <span className="ml-1.5 rounded-full bg-gold/10 px-2 py-0.5 text-[10px] font-medium text-gold">Default</span>}
               </p>
-              <div className="flex items-center gap-2 text-text/40">
+              <div className="flex items-center gap-2 text-text/40 max-lg:[&>button]:flex max-lg:[&>button]:h-9 max-lg:[&>button]:w-9 max-lg:[&>button]:items-center max-lg:[&>button]:justify-center">
                 {!a.isDefault && (
                   <button onClick={() => handleSetDefault(a.id)} aria-label="Set default" className="hover:text-gold">
                     <HiOutlineCheckCircle />

@@ -9,7 +9,7 @@ export default function AddressModal({ initial, onClose, onSave }) {
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
       <div className="max-h-[calc(100svh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 xs:p-6" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <p className="font-heading text-lg text-brown">{initial ? 'Edit Address' : 'Add Address'}</p>
@@ -35,11 +35,11 @@ export default function AddressModal({ initial, onClose, onSave }) {
           <Field label="Full Name"><input className={inputClass} value={form.recipientName} onChange={(e) => set('recipientName', e.target.value)} /></Field>
           <Field label="Phone"><input className={inputClass} value={form.recipientPhone} onChange={(e) => set('recipientPhone', e.target.value)} /></Field>
           <Field label="Address"><textarea rows={2} className={inputClass} value={form.address} onChange={(e) => set('address', e.target.value)} /></Field>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
             <Field label="City"><input className={inputClass} value={form.city} onChange={(e) => set('city', e.target.value)} /></Field>
             <Field label="State"><input className={inputClass} value={form.state} onChange={(e) => set('state', e.target.value)} /></Field>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
             <Field label="PIN Code"><input className={inputClass} value={form.pincode} onChange={(e) => set('pincode', e.target.value)} /></Field>
             <Field label="Landmark (Optional)"><input className={inputClass} value={form.landmark} onChange={(e) => set('landmark', e.target.value)} /></Field>
           </div>

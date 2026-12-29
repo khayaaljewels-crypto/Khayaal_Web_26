@@ -49,7 +49,7 @@ export default function ImageGallery({ images, productName, badge }) {
         </div>
 
         {/* Main image with magnifier */}
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-1">
           <div
             ref={imageRef}
             className="relative aspect-square cursor-zoom-in overflow-hidden bg-beige"

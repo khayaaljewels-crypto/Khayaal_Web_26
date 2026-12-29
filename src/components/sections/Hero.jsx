@@ -115,7 +115,7 @@ export default function Hero() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={ref} className="relative flex h-[100svh] min-h-135 w-full items-center overflow-hidden bg-brown sm:min-h-160">
+    <section ref={ref} className="relative flex h-[100svh] min-h-135 w-full items-center overflow-hidden bg-brown sm:min-h-160 max-lg:h-auto max-lg:min-h-[calc(100svh-133px)] max-lg:pt-10 max-lg:pb-28 max-lg:sm:min-h-[calc(100svh-133px)]">
       <motion.div
         className="absolute inset-0"
         style={{ y: imageY }}
@@ -155,7 +155,7 @@ export default function Hero() {
             initial={{ y: '100%' }}
             animate={{ y: '0%' }}
             transition={{ duration: 1, delay: 1.25, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-2xl font-heading text-5xl leading-[1.1] text-white sm:text-6xl lg:text-7xl"
+            className="max-w-2xl font-heading text-4xl xs:text-5xl leading-[1.1] text-white sm:text-6xl lg:text-7xl"
           >
             Jewellery That Becomes Part Of Your Story
           </motion.h1>
@@ -175,7 +175,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.75 }}
-          className="mt-10 flex flex-wrap items-center gap-4"
+          className="mt-7 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4"
         >
           <GoldButton to="/shop" icon={HiOutlineArrowRight}>
             Shop Now
@@ -190,7 +190,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-white/70"
+        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 text-white/70 lg:block"
       >
         <div className="flex flex-col items-center gap-2">
           <span className="text-[10px] tracking-[0.35em] uppercase">Scroll</span>

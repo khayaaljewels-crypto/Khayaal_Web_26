@@ -63,7 +63,7 @@ export default function CustomerInfoForm({ initialValues, onSubmit }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-border bg-white p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-border bg-white p-4 xs:p-6 sm:p-8">
       <p className="font-heading text-lg text-brown">Contact Details</p>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full Name" required error={errors.name}>
