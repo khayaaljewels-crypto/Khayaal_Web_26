@@ -65,7 +65,7 @@ function StorefrontShell() {
       <CustomCursor />
       <ScrollToTop />
       <Navbar />
-      <main className="min-h-screen pb-20 lg:pb-0">
+      <main className="min-h-screen">
         <AppRoutes />
       </main>
       <Footer />

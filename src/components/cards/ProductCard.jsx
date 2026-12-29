@@ -32,7 +32,7 @@ function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritiz
         transition={{ duration: 0.6, delay: (index % 4) * 0.06, ease: [0.16, 1, 0.3, 1] }}
         className="group flex gap-4 rounded-2xl border border-border bg-white p-3 sm:gap-6 sm:p-4"
       >
-        <Link to={`/product/${product.slug}`} className="relative aspect-square w-32 shrink-0 overflow-hidden bg-beige sm:w-44">
+        <Link to={`/product/${product.slug}`} className="relative aspect-square w-24 shrink-0 self-start overflow-hidden bg-beige xs:w-32 sm:w-44">
           <ImageWithFallback
             src={product.images[0]}
             alt={product.name}
@@ -46,7 +46,7 @@ function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritiz
             </span>
           )}
         </Link>
-        <div className="flex flex-1 flex-col justify-center">
+        <div className="flex min-w-0 flex-1 flex-col justify-center">
           <div className="flex items-start justify-between gap-2">
             <div>
               <Link to={`/product/${product.slug}`}>
@@ -65,7 +65,7 @@ function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritiz
 
           <p className="mt-2 hidden text-xs text-text/60 sm:block line-clamp-2">{product.description}</p>
 
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="font-heading text-lg text-brown">{formatPrice(product.price)}</span>
             {product.oldPrice && (
               <span className="text-xs text-text/40 line-through">{formatPrice(product.oldPrice)}</span>
@@ -144,7 +144,7 @@ function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritiz
 
         <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-transparent transition-colors duration-300 group-hover:ring-gold/50" />
 
-        <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
+        <div className="absolute left-2 top-2 sm:left-3 sm:top-3 flex flex-col items-start gap-1.5">
           {product.discount > 0 && (
             <span className="bg-brown px-2.5 py-1 text-[9px] font-semibold tracking-[0.12em] text-white">
               -{product.discount}%
@@ -162,7 +162,7 @@ function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritiz
           )}
         </div>
 
-        <div className="absolute right-3 top-3">
+        <div className="absolute right-2 top-2 sm:right-3 sm:top-3">
           <button
             onClick={() => toggleWishlist(product)}
             aria-label="Toggle wishlist"
@@ -183,7 +183,7 @@ function ProductCard({ product, index = 0, view = 'grid', onQuickView, prioritiz
       </div>
 
       <Link to={`/product/${product.slug}`} className="mt-3 block">
-        <p className="truncate font-heading text-[15px] leading-snug text-brown transition-colors duration-300 group-hover:text-gold sm:text-base">{product.name}</p>
+        <p className="font-heading max-sm:line-clamp-2 max-sm:min-h-[2.75em] sm:truncate text-[15px] leading-snug text-brown transition-colors duration-300 group-hover:text-gold sm:text-base">{product.name}</p>
         <p className="mt-1 truncate text-[10px] font-medium uppercase tracking-[0.14em] text-text/50">{product.category?.name || product.collection?.name || 'Fine jewellery'}</p>
         <div className="mt-2 flex items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">

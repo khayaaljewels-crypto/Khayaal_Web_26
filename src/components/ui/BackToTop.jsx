@@ -23,7 +23,7 @@ export default function BackToTop() {
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className={`fixed right-5 sm:bottom-8 sm:right-8 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-brown text-white shadow-soft ${
+          className={`fixed right-5 sm:right-8 lg:bottom-8 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-brown text-white shadow-soft ${
             hasStickyBar ? 'bottom-40' : 'bottom-24'
           }`}
           initial={{ opacity: 0, y: 20, scale: 0.8 }}

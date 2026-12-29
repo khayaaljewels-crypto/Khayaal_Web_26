@@ -52,7 +52,7 @@ export default function SearchOverlay({ open, onClose }) {
           onClick={onClose}
         >
           <motion.div
-            className="w-full max-w-2xl rounded-3xl bg-white p-6 sm:p-8 shadow-soft"
+            className="max-h-[calc(100svh-7rem)] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-4 xs:p-6 sm:max-h-[calc(100svh-9rem)] sm:p-8 shadow-soft"
             initial={{ opacity: 0, y: -30, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.96 }}

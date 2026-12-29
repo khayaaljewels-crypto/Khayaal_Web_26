@@ -44,7 +44,7 @@ export default function ShopToolbar({ filtersApi, total, onOpenMobileFilters }) 
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value)}
-          className="min-w-0 max-w-38 shrink rounded-full border border-border bg-white px-3 py-2 text-xs font-medium text-brown focus:border-gold focus:outline-none sm:max-w-none sm:px-4"
+          className="min-w-0 max-w-44 shrink rounded-full border border-border bg-white px-3 py-2 text-xs font-medium text-brown focus:border-gold focus:outline-none sm:max-w-none sm:px-4"
         >
           {SORT_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>

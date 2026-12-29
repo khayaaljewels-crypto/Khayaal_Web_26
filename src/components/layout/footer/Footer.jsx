@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { HiOutlineMapPin } from 'react-icons/hi2';
 import Logo from '@/components/ui/Logo';
 import FooterLinkColumn from './FooterLinkColumn';
@@ -14,8 +15,11 @@ const BRAND_DESCRIPTION =
   'Premium fashion jewellery crafted for every women.';
 
 export default function Footer() {
+  // Keeps the last footer lines clear of the fixed bottom bars below lg.
+  const hasStickyBar = useLocation().pathname.startsWith('/product/');
+
   return (
-    <footer className="border-t border-[#E8E0D7] bg-bg">
+    <footer className={`border-t border-[#E8E0D7] bg-bg ${hasStickyBar ? 'max-lg:pb-48' : 'max-lg:pb-32'}`}>
       <div className="container-luxury">
 
         {/* =========================

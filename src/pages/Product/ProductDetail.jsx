@@ -101,7 +101,7 @@ export default function ProductDetail() {
           <span className="text-brown">{product.name}</span>
         </Reveal>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
           <Reveal direction="left">
             <ImageGallery
               images={displayImages}
