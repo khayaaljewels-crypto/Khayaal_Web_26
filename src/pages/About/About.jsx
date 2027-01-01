@@ -329,7 +329,7 @@ export default function About() {
             </div>
 
             <h2 className="mt-6 font-heading text-[2.5rem] leading-tight text-brown sm:mt-7 sm:text-[3.25rem] lg:text-[4rem]">
-              <span className="block">To make every</span>
+              <span className="block">To make every Khayaal</span>
               <span className="block">worth keeping.</span>
             </h2>
 
